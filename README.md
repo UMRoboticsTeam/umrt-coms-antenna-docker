@@ -1,6 +1,6 @@
-# UMRT Base Station Image
+# UMRT Antenna Stand Image
 
-This repository contains a Docker image used to run the University of Manitoba Robotics Team's base station.
+This repository contains a Docker image used to run the University of Manitoba Robotics Team's antenna station.
 This image is intended to only include runtime dependencies and software used as part of the base station team's workflow.
 
 ## How to use
@@ -25,6 +25,6 @@ This image is intended to only include runtime dependencies and software used as
 ## Launching the image
 
 An example command is:
-`docker run --rm -it --name umrt-base --pull=always ghcr.io/umroboticsteam/umrt-base-station:main`  
+`docker run --rm -it --name umrt-base --pull=always ghcr.io/umroboticsteam/umrt-coms-antenna-docker:main`  
 This always checks for and downloads the latest image before starting, which may or may not be the ideal behaviour.
-If a specific version is wanted, such as `v0.0.1`, simply change `umrt-base-station:main` to `umrt-base-station:v0.0.1`.
+If a specific version is wanted, such as `v0.0.1`, simply change `umrt-coms-antenna-docker:main` to `umrt-coms-antenna-docker:v0.0.1`.

@@ -1,17 +1,30 @@
 #!/bin/bash
+set -euo pipefail
 
-MAPTILES_DIR="../maptiles"
+CONFIG_DIR="./config"
 
-if [ ! -d "$MAPTILES_DIR" ]; then
-  echo "Directory $MAPTILES_DIR does not exist. Creating new folder"
-  mkdir -p "$MAPTILES_DIR"
-fi
+################################
+# check_dir
+#   Check if the dir exists and creates it if it doesnt
+#
+# Author: Domenic Chao
+# parameter: DIR - the path to the dir
+#
+# returns: none
+################################
+check_dir() {
+	local DIR="$1"
+	if [ ! -d "$DIR" ]; then
+		echo "[INFO - $(date +"%b %d %T")] Directory $DIR does not exist. Creating new folder"
+		mkdir -p "$DIR"
+	fi
+}
 
-docker run \
-  --rm \
-  -it \
-  --name umrt-base-station \
-  -v "$(realpath $MAPTILES_DIR)":/maptiles:ro \
-  --net=host \
-  --entrypoint /bin/bash \
-  umrt-base-station
+# Checking to make sure all the dirs exist
+check_dir "$CONFIG_DIR"
+
+# Exporting Variables
+export RES_CONFIG_DIR=$(realpath "${CONFIG_DIR}")
+
+# Starting Docker Container
+docker compose -f "./compose-antenna-stand.yaml" up -d --force-recreate --renew-anon-volumes
