@@ -38,7 +38,6 @@ RUN --mount=type=secret,id=apt_auth_conf,target=/etc/apt/auth.conf.d/umrt.conf \
      && rm -f /etc/apt/sources.list.d/umrt_source.list \
      && rm -f /etc/apt/sources.list.d/*
 
-
 COPY umrt_entrypoint.sh /umrt_entrypoint.sh
 RUN chmod +x /umrt_entrypoint.sh
 
